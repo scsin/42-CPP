@@ -7,9 +7,6 @@ class Bureaucrat {
     const std::string name;
     int grade;
 
-    class GradeTooHighException;
-    class GradeTooLowException;
-
     public:
         void getName( void );
         void getGrade( void );
@@ -20,6 +17,23 @@ class Bureaucrat {
         Bureaucrat( const Bureaucrat& brc );
         Bureaucrat& operator=( const Bureaucrat& brc );
         ~Bureaucrat( void );
+
+        class GradeTooHighException : public std::exception {
+            std::string _msg;
+
+            public:
+                GradeTooHighException( const std::string _msg );
+                ~GradeTooHighException( void ) throw();
+                const char* what() const throw();
+        };
+        class GradeTooLowException : public std::exception {
+            std::string _msg;
+
+            public:
+                GradeTooLowException( const std::string _msg );
+                ~GradeTooLowException( void ) throw();
+                const char* what() const throw();
+        };
 };
 
 #endif
