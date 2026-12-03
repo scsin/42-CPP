@@ -26,8 +26,8 @@ const char* Bureaucrat::GradeTooLowException::what() const throw() {
 }
 
 Bureaucrat::Bureaucrat( void ) {
-    this->grade = 1;
-    // this->grade = 150;
+    //this->grade = 1;
+    this->grade = 150;
     std::cout << "Bureaucrat Default constructor called" << "\n";
 }
 
@@ -43,16 +43,21 @@ Bureaucrat& Bureaucrat::operator=( const Bureaucrat& brc ) {
     return (*this);
 }
 
+void Bureaucrat::operator<<( const Bureaucrat& brc ) {
+    (void)brc;
+    std::cout << getName() << ", bureaucrat grade " << getGrade() << "\n";
+}
+
 Bureaucrat::~Bureaucrat( void ) {
     std::cout << "Bureaucrat Destructor called" << "\n";
 }
 
-void Bureaucrat::getName( void ) {
-    std::cout << this->name << "\n";
+std::string Bureaucrat::getName( void ) {
+    return (this->name);
 }
 
-void Bureaucrat::getGrade( void ) {
-    std::cout << this->grade << "\n";
+int Bureaucrat::getGrade( void ) {
+    return (this->grade);
 }
 
 void Bureaucrat::incrementGrade( void ) {
