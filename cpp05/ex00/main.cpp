@@ -3,15 +3,16 @@
 
 int main()
 {
-    Bureaucrat brc;
+    Bureaucrat brc("Alvo", 10);
 
     try {
-        brc.getGrade();
-        std::cout << "  Try to increment grade" << "\n";
+        std::cout << "  Current grade. " << brc << "\n";
         brc.incrementGrade();
+        std::cout << "  Try to increment grade. " << brc << "\n";
         brc.getGrade();
-        std::cout << "  Try to decrement grade" << "\n";
+        std::cout << "  Current grade. " << brc << "\n";
         brc.decrementGrade();
+        std::cout << "  Try to decrement grade. " << brc << "\n";
         brc.getGrade();
     }
     catch ( std::exception &e ) {

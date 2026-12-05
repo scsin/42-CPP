@@ -31,11 +31,23 @@ Bureaucrat::Bureaucrat( void ) {
     std::cout << "Bureaucrat Default constructor called" << "\n";
 }
 
+Bureaucrat::Bureaucrat( std::string name, int grade ) : name(name), grade(grade) {
+    std::cout << "Bureaucrat constructor called" << "\n";
+}
+
 Bureaucrat::Bureaucrat( const Bureaucrat& brc ) : name(brc.name), grade(brc.grade) {
+    if (this->grade > 150)
+        Bureaucrat::GradeTooLowException("Error: Grade too low");
+    else if (this->grade < 1)
+        Bureaucrat::GradeTooHighException("Error: Grade too high");
     std::cout << "Bureaucrat Copy constructor called" << "\n";
 }
 
 Bureaucrat& Bureaucrat::operator=( const Bureaucrat& brc ) {
+    if (brc.grade > 150)
+        Bureaucrat::GradeTooLowException("Error: Grade too low");
+    else if (brc.grade < 1)
+        Bureaucrat::GradeTooHighException("Error: Grade too high");
     if (this != &brc) {
         this->grade = brc.grade;
         std::cout << "Bureaucrat Copy assignment called" << "\n";
@@ -43,20 +55,20 @@ Bureaucrat& Bureaucrat::operator=( const Bureaucrat& brc ) {
     return (*this);
 }
 
-void Bureaucrat::operator<<( const Bureaucrat& brc ) {
-    (void)brc;
-    std::cout << getName() << ", bureaucrat grade " << getGrade() << "\n";
+std::ostream& operator<<( std::ostream& os, const Bureaucrat& brc ) {
+    std::cout << brc.getName() << ", bureaucrat grade " << brc.getGrade() << ".";
+    return (os);
 }
 
 Bureaucrat::~Bureaucrat( void ) {
     std::cout << "Bureaucrat Destructor called" << "\n";
 }
 
-std::string Bureaucrat::getName( void ) {
+std::string Bureaucrat::getName( void ) const {
     return (this->name);
 }
 
-int Bureaucrat::getGrade( void ) {
+int Bureaucrat::getGrade( void ) const {
     return (this->grade);
 }
 
