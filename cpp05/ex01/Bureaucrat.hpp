@@ -4,8 +4,8 @@
 #include <string>
 
 class Bureaucrat {
-    const std::string name;
-    int grade;
+    const std::string _name;
+    int _grade;
 
     public:
         std::string getName( void ) const;
@@ -14,8 +14,7 @@ class Bureaucrat {
         void decrementGrade( void );
         void signForm( void );
 
-        Bureaucrat( void );
-        Bureaucrat( std::string name, int grade );
+        Bureaucrat( std::string _name, int _grade );
         Bureaucrat( const Bureaucrat& brc );
         Bureaucrat& operator=( const Bureaucrat& brc );
         ~Bureaucrat( void );
