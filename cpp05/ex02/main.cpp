@@ -3,13 +3,15 @@
 
 int main()
 {
-    Bureaucrat brc("Alvo", 10);
+	Bureaucrat brc("Alvo", 100);
 
-    try {
-        std::cout << "  Current grade. " << brc << "\n";
-        brc.signForm();
-    }
-    catch ( std::exception &e ) {
-        std::cout << e.what() << "\n";
-    }
+	try
+	{
+		std::cout << "  Current grade. " << brc << "\n";
+		brc.signForm();
+	}
+	catch (std::exception &e)
+	{
+		std::cout << e.what() << "\n";
+	}
 }
