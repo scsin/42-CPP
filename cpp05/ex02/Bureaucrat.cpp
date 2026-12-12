@@ -1,4 +1,5 @@
 #include "Bureaucrat.hpp"
+#include "PresidentialPardonForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "ShrubberyCreationForm.hpp"
 #include <iostream>
@@ -95,8 +96,19 @@ void Bureaucrat::decrementGrade( void ) {
     }
 }
 
-void Bureaucrat::signForm( void ) {
-    // ShrubberyCreationForm s_frm( "s_frm" );
+/*void Bureaucrat::signForm( void ) {
+    ShrubberyCreationForm s_frm( "s_frm" );
+
+    if (s_frm.beSigned( *this )) {
+        std::cout << s_frm;
+        std::cout << this->getName() << " signed " << s_frm.getName() << "\n";
+        s_frm.execute( *this );
+    } else
+        std::cout << this->getName() << " couldn’t sign " << s_frm.getName()
+                  << " because " << s_frm.getGradeExec() << "\n";
+}*/
+
+/*void Bureaucrat::signForm( void ) {
     RobotomyRequestForm r_frm( "r_frm" );
 
     if (r_frm.beSigned( *this )) {
@@ -106,4 +118,16 @@ void Bureaucrat::signForm( void ) {
     } else
         std::cout << this->getName() << " couldn’t sign " << r_frm.getName()
                   << " because " << r_frm.getGradeExec() << "\n";
+}*/
+
+void Bureaucrat::signForm( void ) {
+    PresidentialPardonForm p_frm( "p_frm" );
+
+    if (p_frm.beSigned( *this )) {
+        std::cout << p_frm;
+        std::cout << this->getName() << " signed " << p_frm.getName() << "\n";
+        p_frm.execute( *this );
+    } else
+        std::cout << this->getName() << " couldn’t sign " << p_frm.getName()
+                  << " because " << p_frm.getGradeExec() << "\n";
 }
