@@ -1,5 +1,5 @@
-#ifndef FORM_H
-#define FORM_H
+#ifndef AFORM_H
+#define AFORM_H
 
 #include "Bureaucrat.hpp"
 #include <string>
@@ -17,7 +17,7 @@ class AForm {
     int getGradeSign() const;
     int getGradeExec() const;
     bool beSigned( Bureaucrat& br );
-    void execute( Bureaucrat const& executor ) const;
+    bool execute( Bureaucrat const& executor ) const;
 
     AForm( void );
     AForm( std::string _name, int _grade_sign, int _grade_exec );
@@ -25,7 +25,7 @@ class AForm {
     AForm& operator=( const AForm& frm );
     virtual ~AForm( void ) = 0;
 
-    class GradeTooHighException {
+    class GradeTooHighException : public std::exception {
         std::string _msg;
 
       public:
@@ -33,7 +33,7 @@ class AForm {
         ~GradeTooHighException( void ) throw();
         const char* what() const throw();
     };
-    class GradeTooLowException {
+    class GradeTooLowException : public std::exception {
         std::string _msg;
 
       public:

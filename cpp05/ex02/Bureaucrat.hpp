@@ -1,7 +1,9 @@
-#ifndef BUREAUCRAT_h
-#define BUREAUCRAT_h
+#ifndef BUREAUCRAT_H
+#define BUREAUCRAT_H
 
 #include <string>
+
+class AForm;
 
 class Bureaucrat {
     const std::string _name;
@@ -12,7 +14,8 @@ class Bureaucrat {
     int getGrade( void ) const;
     void incrementGrade( void );
     void decrementGrade( void );
-    void signForm( void );
+    void signForm( AForm& form );
+    void executeForm( AForm const& form ) const;
 
     Bureaucrat( void );
     Bureaucrat( std::string _name, int _grade );
