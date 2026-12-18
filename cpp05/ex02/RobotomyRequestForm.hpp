@@ -9,7 +9,7 @@ class RobotomyRequestForm : public AForm {
     std::string _target;
 
   public:
-    void action();
+    virtual void action() const;
     RobotomyRequestForm( void );
     RobotomyRequestForm( std::string _target );
     RobotomyRequestForm( const RobotomyRequestForm& s_frm );

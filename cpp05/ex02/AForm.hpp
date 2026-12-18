@@ -1,8 +1,9 @@
 #ifndef AFORM_H
 #define AFORM_H
 
-#include "Bureaucrat.hpp"
 #include <string>
+
+class Bureaucrat;
 
 class AForm {
   private:
@@ -17,13 +18,14 @@ class AForm {
     int getGradeSign() const;
     int getGradeExec() const;
     bool beSigned( Bureaucrat& br );
-    bool execute( Bureaucrat const& executor ) const;
+    void execute( Bureaucrat const& executor ) const;
+    virtual void action() const = 0;
 
     AForm( void );
     AForm( std::string _name, int _grade_sign, int _grade_exec );
     AForm( const AForm& frm );
     AForm& operator=( const AForm& frm );
-    virtual ~AForm( void ) = 0;
+    ~AForm( void );
 
     class GradeTooHighException : public std::exception {
         std::string _msg;

@@ -1,15 +1,12 @@
 #include "Bureaucrat.hpp"
 #include <iostream>
 
-int main()
-{
-    Bureaucrat brc("Alvo", 10);
-
+int main() {
     try {
+        Bureaucrat brc( "Alvo", 10 );
         std::cout << "  Current grade. " << brc << "\n";
         brc.signForm();
-    }
-    catch ( std::exception &e ) {
+    } catch (std::exception const& e) {
         std::cout << e.what() << "\n";
     }
 }

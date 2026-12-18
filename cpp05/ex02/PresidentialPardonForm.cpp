@@ -1,7 +1,7 @@
 #include "PresidentialPardonForm.hpp"
 #include <iostream>
 
-void PresidentialPardonForm::action() {
+void PresidentialPardonForm::action() const {
     std::cout << "      " << _target
               << " has been pardoned by Zaphod Beeblebrox.\n";
 }

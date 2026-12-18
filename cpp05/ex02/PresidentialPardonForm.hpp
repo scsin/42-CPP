@@ -9,7 +9,7 @@ class PresidentialPardonForm : public AForm {
     std::string _target;
 
   public:
-    void action();
+    virtual void action() const;
     PresidentialPardonForm( void );
     PresidentialPardonForm( std::string _target );
     PresidentialPardonForm( const PresidentialPardonForm& s_frm );

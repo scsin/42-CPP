@@ -1,7 +1,5 @@
 #include "Bureaucrat.hpp"
-#include "PresidentialPardonForm.hpp"
-#include "RobotomyRequestForm.hpp"
-#include "ShrubberyCreationForm.hpp"
+#include "AForm.hpp"
 #include <iostream>
 
 Bureaucrat::GradeTooHighException::GradeTooHighException(
@@ -38,23 +36,29 @@ Bureaucrat::Bureaucrat( void ) {
 
 Bureaucrat::Bureaucrat( std::string _name, int _grade )
     : _name( _name ), _grade( _grade ) {
+    if (_grade < 1)
+        throw Bureaucrat::GradeTooHighException(
+            "Error: Cannot set grade < 1" );
+    else if (_grade > 150)
+        throw Bureaucrat::GradeTooLowException(
+            "Error: Cannot set grade > 150" );
     std::cout << "Bureaucrat constructor called" << "\n";
 }
 
 Bureaucrat::Bureaucrat( const Bureaucrat& brc )
     : _name( brc._name ), _grade( brc._grade ) {
     if (this->_grade > 150)
-        Bureaucrat::GradeTooLowException( "Error: Grade too low" );
+        Bureaucrat::GradeTooLowException( "Error: Cannot set grade > 150" );
     else if (this->_grade < 1)
-        Bureaucrat::GradeTooHighException( "Error: Grade too high" );
+        Bureaucrat::GradeTooHighException( "Error: Cannot set grade < 1" );
     std::cout << "Bureaucrat Copy constructor called" << "\n";
 }
 
 Bureaucrat& Bureaucrat::operator=( const Bureaucrat& brc ) {
     if (brc._grade > 150)
-        Bureaucrat::GradeTooLowException( "Error: Grade too low" );
+        Bureaucrat::GradeTooLowException( "Error: Cannot set grade > 150" );
     else if (brc._grade < 1)
-        Bureaucrat::GradeTooHighException( "Error: Grade too high" );
+        Bureaucrat::GradeTooHighException( "Error: Cannot set grade < 1" );
     if (this != &brc) {
         this->_grade = brc._grade;
         std::cout << "Bureaucrat Copy assignment called" << "\n";
@@ -84,7 +88,7 @@ void Bureaucrat::incrementGrade( void ) {
     this->_grade--;
     if (this->_grade < 1) {
         throw Bureaucrat::GradeTooHighException(
-            "Increment grade fail. Error: Grade too high" );
+            "Error: Increment grade fail. Grade too high" );
     }
 }
 
@@ -92,42 +96,25 @@ void Bureaucrat::decrementGrade( void ) {
     this->_grade++;
     if (this->_grade > 150) {
         throw Bureaucrat::GradeTooLowException(
-            "Decrement grade fail. Error: Grade too low" );
+            "Error: Decrement grade fail. Grade too low" );
     }
 }
 
-/*void Bureaucrat::signForm( void ) {
-    ShrubberyCreationForm s_frm( "s_frm" );
+void Bureaucrat::signForm( AForm& form ) {
+    try {
+        form.beSigned( *this );
+        std::cout << "    " << this->getName() << " signed " << form.getName()
+                  << "\n";
+    } catch (std::exception const& e) {
+        std::cout << e.what() << ". " << this->getName() << " couldn’t sign "
+                  << form.getName() << ": " << form.getGradeExec() << "\n";
+    }
+}
 
-    if (s_frm.beSigned( *this )) {
-        std::cout << s_frm;
-        std::cout << this->getName() << " signed " << s_frm.getName() << "\n";
-        s_frm.execute( *this );
-    } else
-        std::cout << this->getName() << " couldn’t sign " << s_frm.getName()
-                  << " because " << s_frm.getGradeExec() << "\n";
-}*/
-
-/*void Bureaucrat::signForm( void ) {
-    RobotomyRequestForm r_frm( "r_frm" );
-
-    if (r_frm.beSigned( *this )) {
-        std::cout << r_frm;
-        std::cout << this->getName() << " signed " << r_frm.getName() << "\n";
-        r_frm.execute( *this );
-    } else
-        std::cout << this->getName() << " couldn’t sign " << r_frm.getName()
-                  << " because " << r_frm.getGradeExec() << "\n";
-}*/
-
-void Bureaucrat::signForm( void ) {
-    PresidentialPardonForm p_frm( "p_frm" );
-
-    if (p_frm.beSigned( *this )) {
-        std::cout << p_frm;
-        std::cout << this->getName() << " signed " << p_frm.getName() << "\n";
-        p_frm.execute( *this );
-    } else
-        std::cout << this->getName() << " couldn’t sign " << p_frm.getName()
-                  << " because " << p_frm.getGradeExec() << "\n";
+void Bureaucrat::executeForm( AForm const& form ) const {
+    try {
+        form.execute( *this );
+    } catch (std::exception const& e) {
+        std::cout << e.what() << " could not execute form\n";
+    }
 }

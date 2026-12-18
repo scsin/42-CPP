@@ -9,7 +9,7 @@ class ShrubberyCreationForm : public AForm {
     std::string _target;
 
   public:
-    void action();
+    virtual void action() const;
     ShrubberyCreationForm( void );
     ShrubberyCreationForm( std::string _target );
     ShrubberyCreationForm( const ShrubberyCreationForm& s_frm );
