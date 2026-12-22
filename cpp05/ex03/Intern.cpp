@@ -19,15 +19,15 @@ AForm* Intern::makeForm( std::string _name, std::string _target_form ) {
     try {
         switch (name_nb) {
         case 0: {
-            form = new class PresidentialPardonForm( _target_form );
+            form = new PresidentialPardonForm( _target_form );
             break;
         }
         case 1: {
-            form = new class RobotomyRequestForm( _target_form );
+            form = new RobotomyRequestForm( _target_form );
             break;
         }
         case 2: {
-            form = new class ShrubberyCreationForm( _target_form );
+            form = new ShrubberyCreationForm( _target_form );
             break;
         }
         }
